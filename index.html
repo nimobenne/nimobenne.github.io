@@ -87,6 +87,9 @@
     }
 
     .nav-name {
+      display: flex;
+      align-items: center;
+      min-height: 44px;
       font-family: 'Fraunces', serif;
       font-size: 16px;
       font-weight: 600;
@@ -117,15 +120,18 @@
     .nav-links a::after {
       content: '';
       position: absolute;
-      left: 0; right: 100%; bottom: -4px;
+      left: 0; bottom: -4px;
+      width: 100%;
       height: 1px;
       background: var(--accent);
-      transition: right 0.18s ease;
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform 0.18s cubic-bezier(.16,1,.3,1);
     }
 
     .nav-links a:hover { color: var(--text); }
     .nav-links a:hover::after,
-    .nav-links a:focus-visible::after { right: 0; }
+    .nav-links a:focus-visible::after { transform: scaleX(1); }
 
     a:focus-visible {
       outline: 2px solid var(--accent);
@@ -152,25 +158,11 @@
     }
 
 
-    .hero-available {
-      display: inline-flex;
-      align-items: center;
-      gap: 7px;
+    .hero-location {
       font-size: 12px;
-      color: var(--success);
-      background: var(--success-bg);
-      border: 1px solid var(--success-border);
-      border-radius: 4px;
-      padding: 4px 10px;
+      color: var(--muted);
       margin-bottom: 24px;
       font-weight: 500;
-      letter-spacing: 0.2px;
-    }
-
-    .available-dot {
-      width: 5px; height: 5px;
-      border-radius: 50%;
-      background: var(--success);
     }
 
     h1 {
@@ -210,24 +202,23 @@
       display: inline-flex;
       align-items: center;
       gap: 7px;
-      padding: 9px 18px;
+      padding: 8px 18px;
+      min-height: 44px;
       border-radius: 6px;
       font-size: 13px;
       font-weight: 500;
       text-decoration: none;
       font-family: 'DM Sans', sans-serif;
-      transition: all 0.15s;
+      transition: background-color 0.15s cubic-bezier(.16,1,.3,1), border-color 0.15s cubic-bezier(.16,1,.3,1), color 0.15s cubic-bezier(.16,1,.3,1);
       border: 1px solid transparent;
     }
 
     .btn-primary {
       background: var(--accent);
-      color: #fff;
+      color: var(--bg);
     }
 
     .btn-primary:hover { background: var(--btn-primary-hover); }
-    @media (prefers-color-scheme: dark) { .btn-primary { color: #141412; } }
-
     .btn-outline {
       background: transparent;
       color: var(--text);
@@ -248,22 +239,10 @@
       border-radius: 50%;
       object-fit: cover;
       object-position: center 55%;
-      border: 3px solid var(--border);
+      border: 4px solid var(--border);
       background: var(--bg2);
       display: block;
     }
-
-
-    /* SECTION LABELS */
-    .section-label {
-      font-size: 11px;
-      font-weight: 600;
-      text-transform: uppercase;
-      letter-spacing: 2px;
-      color: var(--accent);
-      margin-bottom: 10px;
-    }
-
     h2 {
       font-family: 'Fraunces', serif;
       font-size: 30px;
@@ -317,7 +296,7 @@
 
     .exp-points li {
       position: relative;
-      padding-left: 15px;
+      padding-left: 16px;
       font-size: 13px;
       color: var(--muted);
       line-height: 1.65;
@@ -350,11 +329,9 @@
 
     .badge {
       display: inline-block;
-      font-size: 10px;
+      font-size: 12px;
       font-weight: 600;
-      letter-spacing: 0.5px;
-      text-transform: uppercase;
-      padding: 3px 8px;
+      padding: 4px 8px;
       border-radius: 3px;
     }
 
@@ -434,7 +411,7 @@
     .project-tags { display: flex; gap: 5px; flex-wrap: wrap; }
 
     .tag {
-      font-size: 10px;
+      font-size: 12px;
       font-weight: 500;
       padding: 2px 7px;
       border-radius: 3px;
@@ -465,10 +442,8 @@
     }
 
     .cred-head {
-      font-size: 11px;
+      font-size: 12px;
       font-weight: 600;
-      text-transform: uppercase;
-      letter-spacing: 1.5px;
       color: var(--accent);
       margin-bottom: 12px;
     }
@@ -477,7 +452,7 @@
       font-size: 14px;
       font-weight: 600;
       color: var(--text);
-      margin-bottom: 3px;
+      margin-bottom: 4px;
     }
 
     .cred-sub {
@@ -519,10 +494,8 @@
     .about-facts { display: flex; flex-direction: column; gap: 20px; }
 
     .about-fact-label {
-      font-size: 11px;
+      font-size: 12px;
       font-weight: 600;
-      text-transform: uppercase;
-      letter-spacing: 1.5px;
       color: var(--muted);
       margin-bottom: 6px;
     }
@@ -589,6 +562,7 @@
       text-decoration: none;
       color: var(--text);
       font-size: 14px;
+      min-height: 44px;
       font-weight: 500;
       transition: color 0.15s;
     }
@@ -627,7 +601,7 @@
     }
 
     .footer-links { display: flex; gap: 20px; }
-    .footer-links a {
+    .footer-links a { display: inline-flex; align-items: center; min-height: 44px;
       font-size: 12px;
       color: var(--muted);
       text-decoration: none;
@@ -686,10 +660,7 @@
     <!-- HERO -->
     <section id="hero">
       <div class="hero-text">
-        <div class="hero-available">
-          <span class="available-dot"></span>
-          Based in Toronto
-        </div>
+        <div class="hero-location">Based in Toronto</div>
         <h1>Nimo Benne</h1>
         <p class="hero-role">
           Technical Sales Specialist &nbsp;·&nbsp; <span>Edge Computing</span> &nbsp;·&nbsp; Ex-Pro Athlete
@@ -725,7 +696,6 @@
 
     <!-- EXPERIENCE -->
     <section id="experience">
-      <p class="section-label">Experience</p>
       <h2>Where I've worked</h2>
       <div class="exp-list">
 
@@ -775,7 +745,6 @@
 
     <!-- CREDENTIALS -->
     <section id="credentials">
-      <p class="section-label">Credentials</p>
       <h2>Degree, certificates, medals</h2>
       <div class="cred-grid">
 
@@ -813,7 +782,6 @@
 
     <!-- PROJECTS -->
     <section id="projects">
-      <p class="section-label">Projects</p>
       <h2>Things I've built</h2>
 
       <div class="projects-featured">
@@ -941,7 +909,6 @@
 
     <!-- ABOUT -->
     <section id="about">
-      <p class="section-label">About</p>
       <h2>A bit about me</h2>
       <div class="about-layout">
         <div class="about-text">
@@ -980,7 +947,6 @@
 
     <!-- CONTACT -->
     <section id="contact">
-      <p class="section-label">Contact</p>
       <h2>Get in touch</h2>
       <div class="contact-layout">
         <div class="contact-text">
@@ -1042,20 +1008,10 @@
   </footer>
 
   <script type="module">
-    import { animate, inView, scroll, stagger } from "https://cdn.jsdelivr.net/npm/motion@15.0.3/+esm";
+    import { animate, inView } from "https://cdn.jsdelivr.net/npm/motion@15.0.3/+esm";
 
     const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     const easeOut = [0.16, 1, 0.3, 1];
-
-    // Nav tightens up and gains a hairline shadow once you've actually
-    // started reading, not on the first pixel of scroll.
-    const nav = document.querySelector("nav");
-    if (nav) {
-      scroll((progress, info) => {
-        const t = Math.min(info.y.current / 80, 1);
-        nav.style.boxShadow = `0 1px 0 rgba(0,0,0,${(t * 0.06).toFixed(3)})`;
-      });
-    }
 
     if (!reduceMotion) {
       inView(
@@ -1066,16 +1022,6 @@
         { margin: "0px" }
       );
 
-      // Portrait drifts into a gentle zoom as the hero scrolls past,
-      // bounded to the hero's own scroll range, not a multi-layer parallax.
-      const heroSection = document.querySelector("#hero");
-      const heroPhoto = document.querySelector(".hero-photo");
-      if (heroSection && heroPhoto) {
-        scroll(
-          animate(heroPhoto, { scale: [1, 1.08] }, { ease: "linear" }),
-          { target: heroSection, offset: ["start start", "end start"] }
-        );
-      }
     }
   </script>
   <script src="https://chat-bot-widget-two.vercel.app/widget.js" data-site="nimo" data-accent="var(--accent)" data-label="Ask about my work" data-title="Ask about my work" async></script>
