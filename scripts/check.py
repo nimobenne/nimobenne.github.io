@@ -54,6 +54,10 @@ def check(browser, url, width):
         shown = page.locator(".panel:visible").evaluate_all("panels => panels.map(panel => panel.id)")
         need(shown == [f"p{number}"], f"question {number} shows {shown}")
 
+    page.evaluate("location.hash = '#p3'")
+    page.wait_for_selector("#p3", timeout=3000)
+    need(page.locator("#p1").is_hidden(), "a link to one answer does not open it")
+
     need(page.locator(".menu").is_visible() == (width < 640), f"menu button is wrong at {width}px")
     if width < 640:
         page.locator(".menu").click()
@@ -81,7 +85,7 @@ def main():
             for width in (375, 1440):
                 check(browser, f"http://127.0.0.1:{server.server_port}/", width)
             browser.close()
-        print("PASS at 375px and 1440px: page loads, 4 questions switch, menu works, a typed question reaches the chat (local stub), email and resume links found, console clean")
+        print("PASS at 375px and 1440px: page loads, 4 questions switch, links to one answer open it, menu works, a typed question reaches the chat (local stub), email and resume links found, console clean")
     finally:
         server.shutdown()
         server.server_close()

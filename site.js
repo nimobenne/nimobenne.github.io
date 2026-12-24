@@ -22,6 +22,15 @@ addEventListener('DOMContentLoaded', () => {
     });
   });
   pick(0, false);
+  // The chat links to single answers (#p1 to #p4), so open the one in the address.
+  const openLinked = () => {
+    const index = panels.findIndex(panel => `#${panel.id}` === location.hash);
+    if (index < 0) return;
+    pick(index, false);
+    document.getElementById('projects').scrollIntoView();
+  };
+  openLinked();
+  addEventListener('hashchange', openLinked);
 
   const nav = document.querySelector('.nav'), menu = document.querySelector('.menu');
   const toggle = open => { nav.classList.toggle('open', open); menu.setAttribute('aria-expanded', open); };
