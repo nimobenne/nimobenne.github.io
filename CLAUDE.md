@@ -19,6 +19,7 @@ Vital flows:
 - The top text stays high level: edge computing, AI and go-to-market. Details are for a call.
 - The four answers have fixed ids (`projects`, `sell`, `jobs`, `story`). The chat links to them.
 - After a text change: `npm run site:sync -- nimo` in WidgetAI, then commit and push there.
+- Testing the live chat: open the page with `?widgetai-test=1`, so the question stays out of the log.
 
 ## Next up
 
