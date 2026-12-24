@@ -49,7 +49,7 @@ def check(browser, url, width):
     need(response and response.status == 200, "page did not return HTTP 200")
     need(page.evaluate("document.documentElement.scrollWidth <= innerWidth"), f"page scrolls sideways at {width}px")
 
-    for number, answer in enumerate(("projects", "sell", "jobs", "languages"), 1):
+    for number, answer in enumerate(("projects", "sell", "jobs", "story"), 1):
         page.locator(f"#t{number}").click()
         shown = page.locator(".panel:visible").evaluate_all("panels => panels.map(panel => panel.id)")
         need(shown == [answer], f"question {number} shows {shown}")
