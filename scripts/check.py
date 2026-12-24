@@ -49,20 +49,20 @@ def check(browser, url, width):
     need(response and response.status == 200, "page did not return HTTP 200")
     need(page.evaluate("document.documentElement.scrollWidth <= innerWidth"), f"page scrolls sideways at {width}px")
 
-    for number in range(1, 5):
+    for number, answer in enumerate(("projects", "sell", "jobs", "languages"), 1):
         page.locator(f"#t{number}").click()
         shown = page.locator(".panel:visible").evaluate_all("panels => panels.map(panel => panel.id)")
-        need(shown == [f"p{number}"], f"question {number} shows {shown}")
+        need(shown == [answer], f"question {number} shows {shown}")
 
-    page.evaluate("location.hash = '#p3'")
-    page.wait_for_selector("#p3", timeout=3000)
-    need(page.locator("#p1").is_hidden(), "a link to one answer does not open it")
+    page.evaluate("location.hash = '#jobs'")
+    page.wait_for_selector("#jobs", timeout=3000)
+    need(page.locator("#projects").is_hidden(), "a link to one answer does not open it")
 
     need(page.locator(".menu").is_visible() == (width < 640), f"menu button is wrong at {width}px")
     if width < 640:
         page.locator(".menu").click()
     page.locator('.nav a[href="#projects"]').click()
-    need(page.locator("#p1").is_visible(), "Projects link does not show the projects")
+    need(page.locator("#projects").is_visible(), "Projects link does not show the projects")
 
     page.locator(".ask input").fill("Do you speak German?")
     page.locator(".ask button").click()

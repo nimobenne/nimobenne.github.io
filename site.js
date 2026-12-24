@@ -22,12 +22,12 @@ addEventListener('DOMContentLoaded', () => {
     });
   });
   pick(0, false);
-  // The chat links to single answers (#p1 to #p4), so open the one in the address.
+  // The chat links to single answers (#projects, #sell, #jobs, #languages), so open the one in the address.
   const openLinked = () => {
     const index = panels.findIndex(panel => `#${panel.id}` === location.hash);
     if (index < 0) return;
     pick(index, false);
-    document.getElementById('projects').scrollIntoView();
+    panels[index].scrollIntoView();
   };
   openLinked();
   addEventListener('hashchange', openLinked);
