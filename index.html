@@ -1,762 +1,198 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Nimo Benne · Technical Sales Specialist</title>
-  <meta name="description" content="Technical sales specialist in Toronto selling edge computing at HiveRadar: portable edge data centers and enterprise WiFi site-survey kits. Builds EU channel partnerships. CS degree, native Dutch, fluent German, ex-Bundesliga volleyball." />
-  <meta property="og:type" content="profile" />
-  <meta property="og:title" content="Nimo Benne · Technical Sales Specialist" />
-  <meta property="og:description" content="Technical sales at HiveRadar: edge computing and EU channel partnerships. CS degree, builds the tooling the pipeline runs on. Native Dutch, fluent German." />
-  <meta property="og:url" content="https://nimobenne.github.io/" />
-  <meta property="og:image" content="https://nimobenne.github.io/images/headshot.jpg" />
-  <meta property="og:image:alt" content="Portrait of Nimo Benne" />
-  <meta name="twitter:card" content="summary" />
-  <link rel="canonical" href="https://nimobenne.github.io/" />
-  <link rel="icon" href="favicon.svg" type="image/svg+xml" />
-  <link rel="preload" href="fonts/dm-sans-latin.woff2" as="font" type="font/woff2" crossorigin />
-  <link rel="preload" href="fonts/fraunces-latin.woff2" as="font" type="font/woff2" crossorigin />
-  <!-- Self-hosted Google Fonts (latin subset, variable files): no render-blocking third-party CSS. -->
-  <style>
-    @font-face { font-family: 'DM Sans'; font-style: normal; font-weight: 400 600; font-display: swap; src: url(fonts/dm-sans-latin.woff2) format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
-    @font-face { font-family: 'Fraunces'; font-style: normal; font-weight: 600 700; font-display: swap; src: url(fonts/fraunces-latin.woff2) format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
-  </style>
-  <style>
-    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-
-    :root {
-      --bg: #FAFAF8;
-      --bg2: #F3F3EF;
-      --text: #1A1A1A;
-      --muted: #5F6673;
-      --border: #E5E5E0;
-      --accent: #A84A1F;
-      --accent-bg: #FDF4EF;
-      --nav-h: 64px;
-      --body: #374151;
-      --success: #15803D;
-      --success-bg: #F0FDF4;
-      --success-border: #BBF7D0;
-      --btn-primary-hover: #9F461D;
-      --hover-border: #C8C8C0;
-      --lang-pill-border: #F5C4A8;
-    }
-
-    @media (prefers-color-scheme: dark) {
-      :root {
-        --bg: #141412;
-        --bg2: #1E1E1B;
-        --text: #EDEDE9;
-        --muted: #9CA3AF;
-        --border: #2E2E2A;
-        --accent: #E07040;
-        --accent-bg: #1F1510;
-        --body: #C7C7C2;
-        --success: #4ADE80;
-        --success-bg: #123322;
-        --success-border: #1F5C3A;
-        --btn-primary-hover: #F0855A;
-        --hover-border: #3A3A34;
-        --lang-pill-border: #4A2F1E;
-      }
-    }
-
-    @media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
-
-    body {
-      background: var(--bg);
-      color: var(--text);
-      font-family: 'DM Sans', sans-serif;
-      font-size: 15px;
-      line-height: 1.6;
-    }
-
-    /* NAV */
-    nav {
-      position: fixed;
-      top: 0; left: 0; right: 0;
-      height: var(--nav-h);
-      z-index: 100;
-      display: flex;
-      align-items: center;
-      justify-content: flex-end;
-      gap: 32px;
-      padding: 0 48px;
-      background: var(--bg);
-      border-bottom: 1px solid var(--border);
-    }
-
-    .nav-name {
-      display: flex;
-      align-items: center;
-      min-height: 44px;
-      font-family: 'Fraunces', serif;
-      font-size: 16px;
-      font-weight: 600;
-      color: var(--text);
-      text-decoration: none;
-      letter-spacing: -0.2px;
-      margin-right: auto;
-    }
-
-    .nav-links {
-      display: flex;
-      gap: 28px;
-      list-style: none;
-      padding-left: 28px;
-      border-left: 1px solid var(--border);
-    }
-
-    .nav-links a {
-      position: relative;
-      color: var(--muted);
-      text-decoration: none;
-      font-size: 13px;
-      font-weight: 400;
-      padding: 8px 0;
-      transition: color 0.15s;
-    }
-
-    .nav-links a::after {
-      content: '';
-      position: absolute;
-      left: 0; bottom: -4px;
-      width: 100%;
-      height: 1px;
-      background: var(--accent);
-      transform: scaleX(0);
-      transform-origin: left;
-      transition: transform 0.18s cubic-bezier(.16,1,.3,1);
-    }
-
-    .nav-links a:hover { color: var(--text); }
-    .nav-links a:hover::after,
-    .nav-links a:focus-visible::after { transform: scaleX(1); }
-
-    a:focus-visible {
-      outline: 2px solid var(--accent);
-      outline-offset: 2px;
-    }
-
-    /* MAIN CONTAINER */
-    main {
-      max-width: 960px;
-      margin: 0 auto;
-      padding: 0 32px;
-    }
-
-    section { padding: 96px 0 48px; }
-
-    /* HERO */
-    #hero {
-      padding-top: calc(var(--nav-h) + 72px);
-      padding-bottom: 72px;
-      display: grid;
-      grid-template-columns: 1fr 280px;
-      gap: 48px;
-      align-items: center;
-    }
-
-
-    .hero-location {
-      font-size: 12px;
-      color: var(--muted);
-      margin-bottom: 24px;
-      font-weight: 500;
-    }
-
-    h1 {
-      font-family: 'Fraunces', serif;
-      font-size: clamp(44px, 6vw, 68px);
-      font-weight: 700;
-      line-height: 1.0;
-      letter-spacing: -2px;
-      color: var(--text);
-      margin-bottom: 12px;
-    }
-
-    .hero-role {
-      font-size: 14px;
-      color: var(--muted);
-      font-weight: 400;
-      margin-bottom: 20px;
-      letter-spacing: 0.1px;
-    }
-
-    .hero-role span {
-      color: var(--accent);
-      font-weight: 500;
-    }
-
-    .hero-desc {
-      font-size: 16px;
-      color: var(--body);
-      line-height: 1.7;
-      max-width: 520px;
-      margin-bottom: 32px;
-    }
-
-    .hero-ctas { display: flex; gap: 10px; flex-wrap: wrap; }
-
-    .btn {
-      display: inline-flex;
-      align-items: center;
-      gap: 7px;
-      padding: 8px 18px;
-      min-height: 44px;
-      border-radius: 6px;
-      font-size: 13px;
-      font-weight: 500;
-      text-decoration: none;
-      font-family: 'DM Sans', sans-serif;
-      transition: background-color 0.15s cubic-bezier(.16,1,.3,1), border-color 0.15s cubic-bezier(.16,1,.3,1), color 0.15s cubic-bezier(.16,1,.3,1);
-      border: 1px solid transparent;
-    }
-
-    .btn-primary {
-      background: var(--accent);
-      color: var(--bg);
-    }
-
-    .btn-primary:hover { background: var(--btn-primary-hover); }
-    .btn-outline {
-      background: transparent;
-      color: var(--text);
-      border-color: var(--border);
-    }
-
-    .btn-outline:hover { border-color: var(--hover-border); background: var(--bg2); }
-
-    /* HERO PHOTO */
-    .hero-photo-wrap {
-      display: flex;
-      justify-content: center;
-    }
-
-    .hero-photo {
-      width: 220px;
-      height: 220px;
-      border-radius: 50%;
-      object-fit: cover;
-      object-position: center 55%;
-      border: 4px solid var(--border);
-      background: var(--bg2);
-      display: block;
-    }
-    h2 {
-      font-family: 'Fraunces', serif;
-      font-size: 30px;
-      font-weight: 600;
-      letter-spacing: -0.8px;
-      color: var(--text);
-      margin-bottom: 36px;
-      line-height: 1.15;
-    }
-
-    /* EXPERIENCE */
-    .exp-list { display: flex; flex-direction: column; }
-
-    .exp-item {
-      display: grid;
-      grid-template-columns: 1fr 140px;
-      gap: 24px;
-      padding: 24px 0;
-      border-bottom: 1px solid var(--border);
-    }
-
-    .exp-item:first-child { border-top: 1px solid var(--border); }
-
-    .exp-role {
-      margin-top: 0;
-      font-size: 15px;
-      font-weight: 600;
-      color: var(--text);
-      margin-bottom: 2px;
-    }
-
-    .exp-company {
-      font-size: 13px;
-      color: var(--accent);
-      font-weight: 500;
-      margin-bottom: 8px;
-    }
-
-    .exp-desc {
-      font-size: 13px;
-      color: var(--muted);
-      line-height: 1.65;
-    }
-
-    .exp-points {
-      list-style: none;
-      display: flex;
-      flex-direction: column;
-      gap: 7px;
-    }
-
-    .exp-points li {
-      position: relative;
-      padding-left: 16px;
-      font-size: 13px;
-      color: var(--muted);
-      line-height: 1.65;
-    }
-
-    .exp-points li::before {
-      content: '';
-      position: absolute;
-      left: 2px;
-      top: 8px;
-      width: 4px;
-      height: 4px;
-      border-radius: 50%;
-      background: var(--accent);
-    }
-
-    .exp-points strong {
-      color: var(--text);
-      font-weight: 600;
-    }
-
-    .exp-meta { text-align: right; padding-top: 2px; }
-
-    .exp-date {
-      font-size: 12px;
-      color: var(--muted);
-      margin-bottom: 6px;
-      white-space: nowrap;
-    }
-
-    .badge {
-      display: inline-block;
-      font-size: 12px;
-      font-weight: 600;
-      padding: 4px 8px;
-      border-radius: 3px;
-    }
-
-    .badge-current { background: var(--accent-bg); color: var(--accent); }
-    .badge-contract { background: var(--bg2); color: var(--muted); }
-
-    /* PROJECTS */
-    .projects-featured {
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 16px;
-      margin-bottom: 16px;
-    }
-
-    .projects-secondary {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 12px;
-    }
-    .projects-secondary .project-card:last-child:nth-child(odd) { grid-column: 1 / -1; }
-
-    .project-card {
-      background: var(--bg2);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 24px;
-      text-decoration: none;
-      color: inherit;
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-      transition: border-color 0.15s, box-shadow 0.15s;
-    }
-
-    div.project-card:hover { box-shadow: none; border-color: var(--border); }
-
-    .project-card:hover {
-      border-color: var(--hover-border);
-      box-shadow: 0 2px 12px rgba(0,0,0,0.06);
-    }
-
-    .project-card.featured { padding: 28px; }
-
-    .project-header {
-      display: flex;
-      justify-content: space-between;
-      align-items: flex-start;
-    }
-
-    .project-name {
-      margin-top: 0;
-      font-size: 15px;
-      font-weight: 600;
-      color: var(--text);
-      margin-bottom: 4px;
-    }
-
-    .project-card.featured .project-name { font-size: 17px; }
-
-    .project-desc {
-      font-size: 13px;
-      color: var(--muted);
-      line-height: 1.6;
-      flex: 1;
-    }
-
-    .project-arrow {
-      color: var(--muted);
-      font-size: 16px;
-      line-height: 1;
-      flex-shrink: 0;
-      transition: color 0.15s, transform 0.15s;
-    }
-
-    .project-card:hover .project-arrow { color: var(--accent); transform: translate(2px, -2px); }
-
-    .project-tags { display: flex; gap: 5px; flex-wrap: wrap; }
-
-    .tag {
-      font-size: 12px;
-      font-weight: 500;
-      padding: 2px 7px;
-      border-radius: 3px;
-      background: var(--bg2);
-      color: var(--muted);
-      border: 1px solid var(--border);
-      letter-spacing: 0.2px;
-    }
-
-    .tag-live {
-      background: var(--success-bg);
-      color: var(--success);
-      border-color: var(--success-border);
-    }
-
-    /* CREDENTIALS */
-    .cred-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 12px;
-    }
-
-    .cred-card {
-      background: var(--bg2);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 22px;
-    }
-
-    .cred-head {
-      font-size: 12px;
-      font-weight: 600;
-      color: var(--accent);
-      margin-bottom: 12px;
-    }
-
-    .cred-title {
-      font-size: 14px;
-      font-weight: 600;
-      color: var(--text);
-      margin-bottom: 4px;
-    }
-
-    .cred-sub {
-      font-size: 12px;
-      color: var(--muted);
-      line-height: 1.6;
-      margin-bottom: 12px;
-    }
-
-    .cred-list {
-      list-style: none;
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
-    }
-
-    .cred-list li {
-      font-size: 12.5px;
-      color: var(--muted);
-      line-height: 1.55;
-    }
-
-    /* ABOUT */
-    .about-layout {
-      display: grid;
-      grid-template-columns: 280px 1fr;
-      gap: 48px;
-      align-items: start;
-    }
-
-
-    .about-bio {
-      font-size: 16px;
-      color: var(--body);
-      line-height: 1.75;
-      margin-bottom: 28px;
-    }
-
-    .about-facts { display: flex; flex-direction: column; gap: 20px; }
-
-    .about-fact-label {
-      font-size: 12px;
-      font-weight: 600;
-      color: var(--muted);
-      margin-bottom: 6px;
-    }
-
-    .about-fact-value {
-      font-size: 14px;
-      color: var(--text);
-      line-height: 1.6;
-    }
-
-    .lang-pills { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 4px; }
-
-    .lang-pill {
-      font-size: 12px;
-      font-weight: 500;
-      padding: 4px 10px;
-      border-radius: 4px;
-      background: var(--accent-bg);
-      color: var(--accent);
-      border: 1px solid var(--lang-pill-border);
-    }
-
-    /* Volleyball photo */
-    .vb-photo-wrap { order: -1; }
-
-    .vb-photo {
-      width: 100%;
-      height: auto;
-      border-radius: 10px;
-      object-fit: cover;
-      display: block;
-      border: 1px solid var(--border);
-    }
-
-
-    .vb-caption {
-      font-size: 12px;
-      color: var(--muted);
-      margin-top: 8px;
-      text-align: center;
-    }
-
-    /* CONTACT */
-    .contact-layout {
-      display: grid;
-      grid-template-columns: 1.6fr 1fr;
-      gap: 48px;
-      align-items: start;
-    }
-
-    .contact-text .contact-intro {
-      font-size: 16px;
-      color: var(--body);
-      line-height: 1.7;
-      margin-bottom: 24px;
-    }
-
-    .contact-links { display: flex; flex-direction: column; gap: 10px; }
-
-    .contact-link {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      text-decoration: none;
-      color: var(--text);
-      font-size: 14px;
-      min-height: 44px;
-      font-weight: 500;
-      transition: color 0.15s;
-    }
-
-    .contact-link:hover { color: var(--accent); }
-
-    .contact-link-icon {
-      width: 32px;
-      height: 32px;
-      border-radius: 6px;
-      background: var(--bg2);
-      border: 1px solid var(--border);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      flex-shrink: 0;
-    }
-
-
-    /* FOOTER */
-    footer {
-      border-top: 1px solid var(--border);
-      padding: 28px 32px;
-      margin-top: 48px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      max-width: 960px;
-      margin-left: auto;
-      margin-right: auto;
-    }
-
-    footer p {
-      font-size: 12px;
-      color: var(--muted);
-    }
-
-    .footer-links { display: flex; gap: 20px; }
-    .footer-links a { display: inline-flex; align-items: center; min-height: 44px;
-      font-size: 12px;
-      color: var(--muted);
-      text-decoration: none;
-      transition: color 0.15s;
-    }
-    .footer-links a:hover { color: var(--text); }
-
-    /* RESPONSIVE */
-    @media (max-width: 640px) { .nav-links { display: none; } }
-    @media (max-width: 768px) {
-      nav { padding: 0 20px; }
-      main { padding: 0 20px; }
-
-      #hero {
-        grid-template-columns: 1fr;
-        padding-top: calc(var(--nav-h) + 40px);
-      }
-
-      .hero-photo-wrap { order: -1; }
-      .hero-photo { width: 120px; height: 120px; }
-
-      .about-layout { grid-template-columns: 1fr; }
-
-      .contact-layout { grid-template-columns: 1fr; }
-
-      .exp-item { grid-template-columns: 1fr; gap: 8px; }
-      .exp-meta { text-align: left; }
-
-      .cred-grid { grid-template-columns: 1fr; }
-
-      footer { flex-direction: column; gap: 12px; text-align: center; }
-    }
-
-    @media (max-width: 480px) {
-      .projects-secondary { grid-template-columns: 1fr; }
-      .hero-ctas { flex-direction: column; }
-      .btn { justify-content: center; }
-    }
-  </style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://chat-bot-widget-two.vercel.app; connect-src 'self' https://chat-bot-widget-two.vercel.app; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://chat-bot-widget-two.vercel.app; font-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <title>Nimo Benne, technical sales and AI tools in Toronto</title>
+  <meta name="description" content="Nimo Benne works in technical sales in Toronto, runs calls in Dutch and German and builds AI tools. See the projects, ask a question or send an email.">
+  <link rel="canonical" href="https://nimobenne.github.io/">
+  <meta property="og:type" content="profile">
+  <meta property="og:url" content="https://nimobenne.github.io/">
+  <meta property="og:title" content="Nimo Benne sells hardware and builds AI tools">
+  <meta property="og:description" content="Technical sales in Toronto, in Dutch, German and English. See the projects or ask the site a question.">
+  <meta property="og:image" content="https://nimobenne.github.io/images/share.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="I sell hardware and build AI tools, next to a portrait of Nimo Benne">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#0c4a4e">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="fonts/familjen-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="site.css">
+  <script src="site.js"></script>
+  <script type="application/ld+json">
+  {"@context":"https://schema.org","@type":"Person","name":"Nimo Benne","url":"https://nimobenne.github.io/","image":"https://nimobenne.github.io/images/share.jpg","jobTitle":"Technical Sales Specialist","worksFor":{"@type":"Organization","name":"HiveRadar"},"address":{"@type":"PostalAddress","addressLocality":"Toronto","addressCountry":"CA"},"alumniOf":{"@type":"CollegeOrUniversity","name":"University of the Fraser Valley"},"knowsLanguage":["nl","de","en"],"sameAs":["https://www.linkedin.com/in/nimobenne","https://github.com/nimobenne"]}
+  </script>
 </head>
 <body>
+<a class="skip" href="#projects">Skip to the projects</a>
+<main>
+  <section class="top" id="hero">
+    <div class="wrap">
+      <header class="head">
+        <a class="who" href="#hero"><img src="images/portrait.webp" alt="" width="96" height="96">Nimo Benne</a>
+        <button class="menu btn btn-line" type="button" aria-expanded="false" aria-controls="nav">Menu</button>
+        <nav class="nav" id="nav" aria-label="Main">
+          <ul>
+            <li><a href="#projects">Projects</a></li>
+            <li><a href="#experience">Experience</a></li>
+            <li><a href="#about">About</a></li>
+            <li><a href="#contact">Contact</a></li>
+          </ul>
+        </nav>
+      </header>
 
-  <nav>
-    <a href="#" class="nav-name">Nimo Benne</a>
-    <ul class="nav-links">
-      <li><a href="#experience">Experience</a></li>
-      <li><a href="#credentials">Credentials</a></li>
-      <li><a href="#projects">Projects</a></li>
-      <li><a href="#about">About</a></li>
-      <li><a href="#contact">Contact</a></li>
-    </ul>
-  </nav>
-
-  <main>
-
-    <!-- HERO -->
-    <section id="hero">
-      <div class="hero-text">
-        <div class="hero-location">Based in Toronto</div>
-        <h1>Nimo Benne</h1>
-        <p class="hero-role">
-          Technical Sales Specialist &nbsp;·&nbsp; <span>Edge Computing</span> &nbsp;·&nbsp; Ex-Pro Athlete
-        </p>
-        <p class="hero-desc">
-          I was born in the Netherlands and grew up in many countries, so I speak a lot of languages. For most of my life I had one goal: to be a pro volleyball player. I made it. Then I chose to start over. I got my computer science degree while I played. I got into AI after that. Now I live in Toronto and I am building a second career from both.
-        </p>
-        <div class="hero-ctas">
-          <a href="mailto:nimobenne@gmail.com" class="btn btn-primary">
-            <svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,12 2,6"/></svg>
-            Get in touch
-          </a>
-          <a href="mailto:nimobenne@gmail.com?subject=Resume%20request&body=Hi%20Nimo%2C%20could%20you%20send%20me%20your%20resume%3F" class="btn btn-outline">
-            <svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 15V3m0 12l-4-4m4 4l4-4M2 17l.621 2.485A2 2 0 0 0 4.561 21h14.878a2 2 0 0 0 1.94-1.515L22 17"/></svg>
-            Request resume
-          </a>
-          <a href="https://www.linkedin.com/in/nimobenne" target="_blank" rel="noopener" class="btn btn-outline">
-            <svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 0 1-2.063-2.065 2.064 2.064 0 1 1 2.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
-            LinkedIn
-          </a>
-          <a href="https://github.com/nimobenne" target="_blank" rel="noopener" class="btn btn-outline">
-            <svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z"/></svg>
-            GitHub
-          </a>
+      <div class="hero">
+        <h1>I sell hardware and build AI tools</h1>
+        <div>
+          <p>I work in technical sales at HiveRadar in Toronto. I run calls in Dutch and German and have a computer science degree. Before this I played pro volleyball.</p>
+          <div class="acts">
+            <a class="btn btn-main" href="mailto:nimobenne@gmail.com">Email me</a>
+            <a class="btn btn-line" href="https://www.linkedin.com/in/nimobenne" target="_blank" rel="noopener">Message me on LinkedIn</a>
+          </div>
         </div>
       </div>
 
-      <div class="hero-photo-wrap">
-        <img src="images/headshot.webp" alt="Nimo Benne" class="hero-photo" fetchpriority="high" width="220" height="220" />
-      </div>
-    </section>
+      <div id="projects">
+        <div class="asks">
+          <div class="tabs" role="tablist" aria-label="Questions about Nimo">
+            <button type="button" role="tab" id="t1" aria-controls="p1">What have you built?</button>
+            <button type="button" role="tab" id="t2" aria-controls="p2">What do you sell?</button>
+            <button type="button" role="tab" id="t3" aria-controls="p3">Where have you worked?</button>
+            <button type="button" role="tab" id="t4" aria-controls="p4">Which languages do you use?</button>
+          </div>
+          <form class="ask">
+            <input type="text" name="question" maxlength="500" autocomplete="off" aria-label="Your question" placeholder="Ask something else">
+            <button class="btn" type="submit">Ask</button>
+          </form>
+          <p class="asks-note">Typed questions go to an AI that answers from this site and my public projects. They are kept for 30 days without your name. <span class="ask-status" role="status"></span></p>
+        </div>
 
-
-    <!-- EXPERIENCE -->
-    <section id="experience">
-      <h2>Where I've worked</h2>
-      <div class="exp-list">
-
-        <div class="exp-item">
-          <div>
-            <h3 class="exp-role">Technical Sales Specialist</h3>
-            <div class="exp-company">HiveRadar Inc.</div>
-            <ul class="exp-points">
-              <li><strong>Own the full deal lifecycle</strong> for portable edge data centers and enterprise WiFi site-survey kits, from pre-sales technical qualification through quoting, invoicing, shipping and customer success</li>
-              <li><strong>Building the EU channel partner pipeline</strong> across Benelux, DACH and the Nordics, working partners and resellers rather than direct accounts</li>
-              <li><strong>Built the tooling the desk runs on</strong>: a build-readiness dashboard over InvenTree, an in-house CRM, a RAG knowledge base over the product documentation and an agentic outbound pipeline with human-review checkpoints before anything sends</li>
-              <li><strong>Run technical calls in Dutch and German</strong>, which reaches buyers that English-only outreach never gets to</li>
+        <div class="panel" id="p1">
+          <h2>What have you built?</h2>
+          <div class="wall">
+            <a class="card c1" href="https://github.com/nimobenne/portfolio/tree/main/satellite-cybersecurity-testbed" target="_blank" rel="noopener">
+              <div>
+                <h3>Satellite security lab</h3>
+                <p>A practice satellite on one computer, running real NASA flight software. One AI attacks it, sensors look for the attack and a second AI writes the report.</p>
+              </div>
+              <svg viewBox="0 0 640 360" aria-hidden="true"><g class="st"><path class="low" d="M-20 330C120 236 520 236 660 330"/><path class="low" stroke-dasharray="3 10" d="M40 236C150 60 490 60 600 236"/><circle class="low" cx="320" cy="112" r="106"/><g transform="rotate(-14 320 112)"><rect x="298" y="88" width="44" height="48" rx="5"/><path d="M298 112h-14M342 112h14"/><rect x="222" y="94" width="62" height="36" rx="3"/><rect x="356" y="94" width="62" height="36" rx="3"/><path d="M243 94v36M263 94v36M377 94v36M397 94v36"/></g><path d="M96 238c4 30 32 42 56 28zM124 252l18-22M122 268l10 30M112 298h42"/><path class="hi" d="M154 220L262 146"/><path class="bad" stroke-dasharray="2 10" d="M548 282L428 184"/><path class="bad" d="M402 156l22 26M424 156l-22 26"/></g><circle class="fy" cx="145" cy="227" r="6"/></svg>
+            </a>
+            <a class="card c2" href="https://github.com/nimobenne/widgetai" target="_blank" rel="noopener">
+              <div>
+                <h3>WidgetAI</h3>
+                <p>A chat for any website that answers only from that site's own content. It answers your typed questions here.</p>
+              </div>
+              <svg viewBox="0 0 320 300" aria-hidden="true"><g class="st"><rect x="36" y="30" width="150" height="190" rx="10"/><path class="low" d="M58 66h84M58 90h104M58 166h40M58 190h40"/><path class="hi" d="M58 128h104"/><path class="fd" d="M134 176a12 12 0 0 1 12-12h130a12 12 0 0 1 12 12v66a12 12 0 0 1-12 12h-92l-22 20v-20h-16a12 12 0 0 1-12-12z"/><path class="hi" d="M158 196h102"/><path d="M158 222h66"/></g></svg>
+            </a>
+            <a class="card c3" href="https://github.com/nimobenne/lead-agent" target="_blank" rel="noopener">
+              <div>
+                <h3>Lead Agent</h3>
+                <p>Reads about a company, decides if it is a good fit and shows its proof. A person approves every draft.</p>
+              </div>
+              <svg viewBox="0 0 320 240" aria-hidden="true"><g class="st"><g class="low"><rect x="34" y="96" width="62" height="100" rx="4"/><path d="M50 118h10M70 118h10M50 142h10M70 142h10M50 166h10M70 166h10"/><rect x="224" y="112" width="62" height="84" rx="4"/><path d="M240 134h10M260 134h10M240 158h10M260 158h10"/></g><path d="M20 196h280"/><rect class="hi" x="122" y="60" width="76" height="136" rx="4"/><path d="M140 86h12M140 112h12M168 112h12M140 138h12M168 138h12M140 164h12M168 164h12"/></g><circle class="fy" cx="198" cy="60" r="22"/><path d="M188 60l7 8 13-15" fill="none" stroke="#14282a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </a>
+            <a class="card c4" href="https://github.com/nimobenne/inventree-build-readiness" target="_blank" rel="noopener">
+              <div>
+                <h3>Build-Readiness Dashboard</h3>
+                <p>Counts how many products you can build from the parts on the shelf and names the part you run out of first. The public version runs on made-up data.</p>
+              </div>
+              <svg viewBox="0 0 640 260" aria-hidden="true"><g class="st"><rect x="90" y="70" width="70" height="50" rx="6"/><rect x="90" y="140" width="70" height="50" rx="6"/><rect x="180" y="70" width="70" height="50" rx="6"/><rect class="hi" stroke-dasharray="7 9" x="180" y="140" width="70" height="50" rx="6"/><path class="low" d="M290 130h80M356 116l14 14-14 14"/><path d="M410 96l70-32 70 32v76l-70 34-70-34zM410 96l70 34 70-34M480 130v76"/></g></svg>
+            </a>
+            <a class="card c5" href="https://volleymaps.vercel.app" target="_blank" rel="noopener">
+              <div>
+                <h3>VolleyMaps</h3>
+                <p>Shows where you can play pickup volleyball in Toronto, on a map with a list of games and filters.</p>
+              </div>
+              <svg viewBox="0 0 640 260" aria-hidden="true"><g class="st"><path class="low" d="M-10 70L650 20M-10 140L650 90M-10 214L650 164M90-10l40 280M230-10l40 280M370-10l40 280M510-10l40 280"/><path class="fd" d="M170 150c-22-26-30-38-30-52a30 30 0 0 1 60 0c0 14-8 26-30 52z"/><path class="fd" d="M476 188c-22-26-30-38-30-52a30 30 0 0 1 60 0c0 14-8 26-30 52z"/></g><circle class="fm" cx="170" cy="98" r="9"/><circle class="fm" cx="476" cy="136" r="9"/><path class="fy" d="M322 166c-32-38-44-54-44-76a44 44 0 0 1 88 0c0 22-12 38-44 76z"/><circle class="fd" cx="322" cy="90" r="15"/></svg>
+            </a>
+          </div>
+          <div class="more">
+            <h3>More projects</h3>
+            <ul>
+              <li><h3><a href="https://github.com/nimobenne/clip-finder" target="_blank" rel="noopener">Clip Finder</a></h3><p>Finds the best moments in a long video and turns them into tall clips with captions</p></li>
+              <li><h3>Autoclipper</h3><p>Made for a client. It cuts long videos into captioned shorts and posts them on a schedule. The code is private</p></li>
+              <li><h3><a href="https://github.com/nimobenne/portfolio/tree/main/lead-automation-pipeline" target="_blank" rel="noopener">Lead Automation Pipeline</a></h3><p>Looks up a lead, checks the fit and drafts a message in their language</p></li>
+              <li><h3><a href="https://github.com/nimobenne/portfolio/tree/main/kb-rag-knowledgebase" target="_blank" rel="noopener">Self-Hosted Knowledge Base</a></h3><p>Answers questions about your documents and names the file it used. It runs without a graphics card</p></li>
+              <li><h3><a href="https://github.com/nimobenne/portfolio/tree/main/technical-documentation-system" target="_blank" rel="noopener">Technical Documentation System</a></h3><p>One print-ready template for hardware service guides</p></li>
+              <li><h3><a href="https://newsdigest-woad.vercel.app" target="_blank" rel="noopener">NewsDigest</a></h3><p>Collects the day's news, removes repeats and writes a short summary</p></li>
             </ul>
           </div>
-          <div class="exp-meta">
-            <div class="exp-date">May 2026 &ndash; Present</div>
-            <span class="badge badge-current">Current</span>
-          </div>
         </div>
 
-        <div class="exp-item">
-          <div>
-            <h3 class="exp-role">Professional Volleyball Player</h3>
-            <div class="exp-company">Baden Volleys SSC Karlsruhe, 1st Bundesliga</div>
-            <div class="exp-desc">Outside hitter in Germany's top professional volleyball league. Moved countries on my own, held a full season of elite commitments, then chose the switch into tech rather than another contract.</div>
-          </div>
-          <div class="exp-meta">
-            <div class="exp-date">Jun 2025 &ndash; May 2026</div>
-            <span class="badge badge-contract">Germany</span>
-          </div>
+        <div class="panel said" id="p2">
+          <h2>What do you sell?</h2>
+          <p class="big">Edge computing hardware and WiFi survey kits, at HiveRadar</p>
+          <p>I answer the technical questions, make the quote and stay on the deal after delivery.</p>
         </div>
 
-        <div class="exp-item">
-          <div>
-            <h3 class="exp-role">Sales Engineer</h3>
-            <div class="exp-company">Securicore</div>
-            <div class="exp-desc">Owned technical qualification and solution scoping for Barracuda cloud security and network infrastructure accounts. Supported enterprise sales cycles from first discovery call through proposal, working next to senior account executives.</div>
-          </div>
-          <div class="exp-meta">
-            <div class="exp-date">Mar 2022 &ndash; Mar 2023</div>
-            <span class="badge badge-contract">Contract</span>
-          </div>
+        <div class="panel said" id="p3">
+          <h2>Where have you worked?</h2>
+          <ul>
+            <li><strong>HiveRadar, technical sales</strong><span>May 2026 to now</span></li>
+            <li><strong>Baden Volleys, pro volleyball</strong><span>September 2025 to May 2026</span></li>
+            <li><strong>Securicore, sales engineer</strong><span>March 2022 to March 2023</span></li>
+          </ul>
+          <p><a href="#experience">Read what I did in each job</a></p>
         </div>
 
+        <div class="panel said" id="p4">
+          <h2>Which languages do you use?</h2>
+          <ul>
+            <li><strong>Dutch</strong><span>Native, I run technical calls in it</span></li>
+            <li><strong>German</strong><span>Fluent, I run technical calls in it</span></li>
+            <li><strong>English</strong><span>Fluent</span></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="wrap">
+    <section class="sec" id="experience">
+      <h2>Where I've worked</h2>
+      <div class="job">
+        <p class="quiet">May 2026 to now</p>
+        <div>
+          <h3>Technical Sales Specialist</h3>
+          <p class="where">HiveRadar, Toronto</p>
+          <p>I sell edge computing hardware and WiFi survey kits, with technical calls in Dutch and German. I also build AI tools for the slow parts of my own work.</p>
+        </div>
+      </div>
+      <div class="job">
+        <p class="quiet">September 2025 to May 2026</p>
+        <div>
+          <h3>Professional volleyball player</h3>
+          <p class="where">Baden Volleys SSC Karlsruhe, Germany</p>
+          <p>Outside hitter in the 1st Bundesliga, Germany's top league. I moved there on my own, played the season and chose tech over another contract.</p>
+        </div>
+      </div>
+      <div class="job">
+        <p class="quiet">March 2022 to March 2023</p>
+        <div>
+          <h3>Sales Engineer</h3>
+          <p class="where">Securicore</p>
+          <p>I worked out what customers needed for cloud security and network projects. I was on deals from the first call to the proposal, next to senior account executives.</p>
+        </div>
       </div>
     </section>
 
-    <!-- CREDENTIALS -->
-    <section id="credentials">
-      <h2>Degree, certificates, medals</h2>
-      <div class="cred-grid">
-
-        <div class="cred-card">
-          <div class="cred-head">Education</div>
-          <div class="cred-title">Bachelor of Computer Science</div>
-          <div class="cred-sub">University of the Fraser Valley, 2019 to 2025. Completed as a full-time student-athlete on a Canada West roster.</div>
+    <section class="sec" id="credentials">
+      <h2>Degree, certificates and volleyball</h2>
+      <div class="creds">
+        <div>
+          <h3>Degree</h3>
+          <ul>
+            <li>Bachelor of Computer Science</li>
+            <li class="quiet">University of the Fraser Valley, 2019 to 2025</li>
+            <li class="quiet">I studied full time and played for the university team</li>
+          </ul>
         </div>
-
-        <div class="cred-card">
-          <div class="cred-head">Certifications</div>
-          <ul class="cred-list">
+        <div>
+          <h3>Certificates</h3>
+          <ul>
             <li>Anthropic AI Fluency</li>
             <li>Anthropic Claude API</li>
             <li>Anthropic Claude Code</li>
@@ -765,294 +201,51 @@
             <li>Google Cloud Fundamentals</li>
           </ul>
         </div>
-
-        <div class="cred-card">
-          <div class="cred-head">Volleyball</div>
-          <ul class="cred-list">
-            <li>1st Bundesliga, Baden Volleys SSC Karlsruhe</li>
-            <li>Canada West 2nd Team All-Star and Team MVP</li>
-            <li>31st player in Canada West history to reach 1,000 career kills</li>
-            <li>Canada West Rookie of the Year (Thompson Rivers University)</li>
-            <li>Netherlands U20 European Championships</li>
+        <div>
+          <h3>Volleyball</h3>
+          <ul>
+            <li>1st Bundesliga, Germany</li>
+            <li>Canada West 2nd Team All-Star and team MVP</li>
+            <li>Canada West Rookie of the Year</li>
+            <li>Netherlands U20, European Championships</li>
           </ul>
         </div>
-
       </div>
     </section>
 
-    <!-- PROJECTS -->
-    <section id="projects">
-      <h2>Things I've built</h2>
-
-      <div class="projects-featured">
-        <a href="https://github.com/nimobenne/portfolio/tree/main/lead-automation-pipeline" target="_blank" rel="noopener" class="project-card featured">
-          <div class="project-header">
-            <div>
-              <h3 class="project-name">Lead Automation Pipeline</h3>
-            </div>
-            <span class="project-arrow" aria-hidden="true">↗</span>
-          </div>
-          <p class="project-desc">A tool that looks up a business lead, checks if they are a good fit, and writes a message in their own language. A person must approve every message before it is sent. It has 18 passing tests and ran in real work on my own desk.</p>
-          <div class="project-tags">
-            <span class="tag">LangGraph</span>
-            <span class="tag">Claude API</span>
-            <span class="tag">pytest</span>
-          </div>
-        </a>
+    <section class="sec about" id="about">
+      <div>
+        <h2>About me</h2>
+        <p class="bio">I was born in the Netherlands and grew up in many countries, so I speak a few languages. For most of my life I had one goal: to be a pro volleyball player. I made it. Then I chose to start over. I got my computer science degree while I played and got into AI after that. Now I live in Toronto and I am building a second career from both.</p>
+        <p class="tools quiet">I work with Python, TypeScript, Next.js, LangGraph, the Claude API, Docker, Supabase and Vercel.</p>
       </div>
-
-      <div class="projects-secondary">
-        <a href="https://github.com/nimobenne/widgetai" target="_blank" rel="noopener" class="project-card">
-          <div class="project-header">
-            <h3 class="project-name">WidgetAI site assistant</h3>
-            <span class="project-arrow" aria-hidden="true">↗</span>
-          </div>
-          <p class="project-desc">A small AI assistant any website can add with one line. It answers only from that site's own pages, links to the part it used, and says no to everything else. Hard limits stop it from costing more than a few cents a day. It runs on this page: the chat button in the bottom-right corner.</p>
-          <div class="project-tags">
-            <span class="tag">TypeScript</span>
-            <span class="tag">Next.js</span>
-            <span class="tag">OpenAI API</span>
-            <span class="tag">Postgres</span>
-          </div>
-        </a>
-
-        <a href="https://github.com/nimobenne/lead-agent" target="_blank" rel="noopener" class="project-card">
-          <div class="project-header">
-            <h3 class="project-name">Lead Agent</h3>
-            <span class="project-arrow" aria-hidden="true">↗</span>
-          </div>
-          <p class="project-desc">An AI agent that reads about a company, decides if it is a good fit and drafts a first message. It has to quote the pages behind every decision, and a person approves every draft. I tested it on 30 made-up companies with short, easy pages. It got all 30 right. Simple keyword rules got 14.</p>
-          <div class="project-tags">
-            <span class="tag">Python</span>
-            <span class="tag">OpenAI API</span>
-            <span class="tag">Tool calling</span>
-            <span class="tag">Evals</span>
-          </div>
-        </a>
-
-        <a href="https://github.com/nimobenne/clip-finder" target="_blank" rel="noopener" class="project-card">
-          <div class="project-header">
-            <h3 class="project-name">Clip Finder</h3>
-            <span class="project-arrow" aria-hidden="true">↗</span>
-          </div>
-          <p class="project-desc">Finds the best moments in a long talking video and turns them into tall clips with captions. I watched its 10 picks mixed with 10 random clips, without knowing which was which. I would have posted 6 of its picks and 2 of the random ones. The test is too small to prove it works.</p>
-          <div class="project-tags">
-            <span class="tag">Python</span>
-            <span class="tag">Whisper</span>
-            <span class="tag">ffmpeg</span>
-            <span class="tag">OpenAI API</span>
-          </div>
-        </a>
-
-        <a href="https://github.com/nimobenne/inventree-build-readiness" target="_blank" rel="noopener" class="project-card">
-          <div class="project-header">
-            <h3 class="project-name">Build-Readiness Dashboard</h3>
-            <span class="project-arrow" aria-hidden="true">↗</span>
-          </div>
-          <p class="project-desc">Works with InvenTree and answers one question for the build floor: which kits can ship today, and which missing part is holding up the rest. It only reads data, so it cannot break the inventory system. It runs in real work. The product data on this copy is swapped out.</p>
-          <div class="project-tags">
-            <span class="tag">Python</span>
-            <span class="tag">Flask</span>
-            <span class="tag">Docker</span>
-            <span class="tag">In production</span>
-          </div>
-        </a>
-
-        <div class="project-card">
-          <div class="project-header">
-            <h3 class="project-name">autoclipper</h3>
-          </div>
-          <p class="project-desc">Made for a client who wanted short videos posted without hiring a video editor. It takes a long video, picks the best moments, makes them tall for phones, adds captions and sound, and posts them on a schedule. About 10,000 lines of code, and it runs every day.</p>
-          <div class="project-tags">
-            <span class="tag">Python</span>
-            <span class="tag">ffmpeg</span>
-            <span class="tag">Private repo</span>
-          </div>
-        </div>
-
-        <a href="https://newsdigest-woad.vercel.app" target="_blank" rel="noopener" class="project-card">
-          <div class="project-header">
-            <h3 class="project-name">NewsDigest</h3>
-            <span class="project-arrow" aria-hidden="true">↗</span>
-          </div>
-          <p class="project-desc">Collects the day's news on a timer, removes repeats, writes a short summary of what is left, and saves it. It started as an email digest. Now it is a website.</p>
-          <div class="project-tags">
-            <span class="tag">Python</span>
-            <span class="tag">Vercel Cron</span>
-            <span class="tag tag-live">Live</span>
-          </div>
-        </a>
-
-        <a href="https://github.com/nimobenne/portfolio/tree/main/kb-rag-knowledgebase" target="_blank" rel="noopener" class="project-card">
-          <div class="project-header">
-            <h3 class="project-name">Self-Hosted RAG Knowledgebase</h3>
-            <span class="project-arrow" aria-hidden="true">↗</span>
-          </div>
-          <p class="project-desc">A knowledge base that runs on a computer with no graphics card (Ollama and Open WebUI). It answers questions and names the file it used. A bug in the first tool made me switch platforms, then switch back once it was fixed.</p>
-          <div class="project-tags">
-            <span class="tag">Ollama</span>
-            <span class="tag">Docker</span>
-          </div>
-        </a>
-
-        <a href="https://github.com/nimobenne/portfolio/tree/main/technical-documentation-system" target="_blank" rel="noopener" class="project-card">
-          <div class="project-header">
-            <h3 class="project-name">Technical Documentation System</h3>
-            <span class="project-arrow" aria-hidden="true">↗</span>
-          </div>
-          <p class="project-desc">A document template I built from scratch. It matches the brand and is ready to print. Every new hardware service guide now starts from it.</p>
-          <div class="project-tags">
-            <span class="tag">HTML/CSS</span>
-            <span class="tag">ffmpeg</span>
-          </div>
-        </a>
-
-        <a href="https://github.com/nimobenne/portfolio/tree/main/satellite-cybersecurity-testbed" target="_blank" rel="noopener" class="project-card">
-          <div class="project-header">
-            <h3 class="project-name">Satellite Cybersecurity Testbed</h3>
-            <span class="project-arrow" aria-hidden="true">↗</span>
-          </div>
-          <p class="project-desc">A satellite security lab on one box, running real NASA flight software and a real ground station. One AI picks an attack, sensors try to catch it, and a second AI writes the incident note. I demoed it live at BEST Defence 2026.</p>
-          <div class="project-tags">
-            <span class="tag">NASA cFS</span>
-            <span class="tag">Suricata</span>
-            <span class="tag">Local AI</span>
-          </div>
-        </a>
-
-        <a href="https://volleymaps.vercel.app" target="_blank" rel="noopener" class="project-card">
-          <div class="project-header">
-            <h3 class="project-name">VolleyMaps</h3>
-            <span class="project-arrow" aria-hidden="true">↗</span>
-          </div>
-          <p class="project-desc">Helps you find pickup volleyball in Toronto. It has a map, a live list of games, and filters for what players really look for.</p>
-          <div class="project-tags">
-            <span class="tag">Next.js</span>
-            <span class="tag">MapLibre</span>
-            <span class="tag tag-live">Live</span>
-          </div>
-        </a>
-      </div>
+      <figure>
+        <img src="images/volleyball.webp" alt="Nimo Benne in a red Baden Volleys jersey, holding a volleyball" width="1066" height="1600" loading="lazy" decoding="async">
+        <figcaption>Baden Volleys, 2025-26 season</figcaption>
+      </figure>
     </section>
+  </div>
 
-    <!-- ABOUT -->
-    <section id="about">
-      <h2>A bit about me</h2>
-      <div class="about-layout">
-        <div class="about-text">
-          <p class="about-bio">I work in technical sales. My computer science degree is only the start. I taught myself AI tools, running AI on my own computers, and search systems, because this field moves faster than any class. When something at work is slow, I would rather build a fix than ask someone else to.</p>
-
-          <div class="about-facts">
-            <div>
-              <div class="about-fact-label">Languages</div>
-              <div class="lang-pills">
-                <span class="lang-pill">Dutch, native</span>
-                <span class="lang-pill">German, fluent</span>
-                <span class="lang-pill">English, fluent</span>
-              </div>
-            </div>
-            <div>
-              <div class="about-fact-label">Education</div>
-              <div class="about-fact-value">Bachelor of Computer Science, University of the Fraser Valley</div>
-            </div>
-            <div>
-              <div class="about-fact-label">Sport</div>
-              <div class="about-fact-value">Outside hitter. Six years in Canada West and one pro season in Germany. See all the details in Credentials above.</div>
-            </div>
-            <div>
-              <div class="about-fact-label">Stack</div>
-              <div class="about-fact-value">Python · TypeScript · Next.js · LangGraph · Claude API · Docker · Supabase · Vercel</div>
-            </div>
-          </div>
-        </div>
-
-        <div class="vb-photo-wrap">
-          <img src="images/volleyball.webp" alt="Nimo Benne playing for Baden Volleys" class="vb-photo" loading="lazy" decoding="async" width="1066" height="1600" />
-          <p class="vb-caption">Baden Volleys SSC Karlsruhe, Bundesliga 2025-26</p>
-        </div>
+  <section class="end" id="contact">
+    <div class="wrap">
+      <h2>Email me or message me on LinkedIn</h2>
+      <p>I'm happy to talk about my work, my projects or what comes next. My address is nimobenne@gmail.com.</p>
+      <div class="acts">
+        <a class="btn btn-main" href="mailto:nimobenne@gmail.com">Email me</a>
+        <a class="btn btn-line" href="https://www.linkedin.com/in/nimobenne" target="_blank" rel="noopener">Message me on LinkedIn</a>
+        <a class="btn btn-line" href="mailto:nimobenne@gmail.com?subject=Resume%20request&amp;body=Hi%20Nimo%2C%20could%20you%20send%20me%20your%20resume%3F">Ask for my resume</a>
       </div>
-    </section>
-
-    <!-- CONTACT -->
-    <section id="contact">
-      <h2>Get in touch</h2>
-      <div class="contact-layout">
-        <div class="contact-text">
-          <p class="contact-intro">I work in technical sales in Toronto and build things on the side. Email is the fastest way to reach me. I am happy to talk about my work, my projects, or what comes next.</p>
-          <div class="contact-links">
-            <a href="mailto:nimobenne@gmail.com" class="contact-link">
-              <span class="contact-link-icon">
-                <svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,12 2,6"/></svg>
-              </span>
-              nimobenne@gmail.com
-            </a>
-            <a href="https://github.com/nimobenne" target="_blank" rel="noopener" class="contact-link">
-              <span class="contact-link-icon">
-                <svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z"/></svg>
-              </span>
-              github.com/nimobenne
-            </a>
-            <a href="mailto:nimobenne@gmail.com?subject=Resume%20request&body=Hi%20Nimo%2C%20could%20you%20send%20me%20your%20resume%3F" class="contact-link">
-              <span class="contact-link-icon">
-                <svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 15V3m0 12l-4-4m4 4l4-4M2 17l.621 2.485A2 2 0 0 0 4.561 21h14.878a2 2 0 0 0 1.94-1.515L22 17"/></svg>
-              </span>
-              Request resume by email
-            </a>
-            <a href="https://www.linkedin.com/in/nimobenne" target="_blank" rel="noopener" class="contact-link">
-              <span class="contact-link-icon">
-                <svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 0 1-2.063-2.065 2.064 2.064 0 1 1 2.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
-              </span>
-              linkedin.com/in/nimobenne
-            </a>
-          </div>
-        </div>
-
-        <div class="contact-badge">
-          <div class="cred-card">
-            <div class="cred-head">Right now</div>
-            <div class="cred-title">Technical Sales Specialist</div>
-            <div class="cred-sub">HiveRadar Inc., Toronto. Edge computing and enterprise WiFi hardware.</div>
-            <ul class="cred-list">
-              <li>Dutch, German and English</li>
-            </ul>
-            <a href="https://www.linkedin.com/in/nimobenne" target="_blank" rel="noopener" class="btn btn-outline" style="margin-top:16px">
-              <svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 0 1-2.063-2.065 2.064 2.064 0 1 1 2.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
-              View LinkedIn
-            </a>
-          </div>
-        </div>
-      </div>
-    </section>
-
-  </main>
-
-  <footer>
-    <p>© 2026 Nimo Benne</p>
-    <div class="footer-links">
-      <a href="https://github.com/nimobenne" target="_blank" rel="noopener">GitHub</a>
-      <a href="https://www.linkedin.com/in/nimobenne" target="_blank" rel="noopener">LinkedIn</a>
-      <a href="https://chat-bot-widget-two.vercel.app/privacy" target="_blank" rel="noopener">Chat privacy</a>
+      <footer class="foot">
+        <span>© 2026 Nimo Benne</span>
+        <ul>
+          <li><a href="https://github.com/nimobenne" target="_blank" rel="noopener">GitHub</a></li>
+          <li><a href="https://www.linkedin.com/in/nimobenne" target="_blank" rel="noopener">LinkedIn</a></li>
+          <li><a href="https://chat-bot-widget-two.vercel.app/privacy" target="_blank" rel="noopener">Chat privacy</a></li>
+        </ul>
+      </footer>
     </div>
-  </footer>
-
-  <script type="module">
-    import { animate, inView } from "https://cdn.jsdelivr.net/npm/motion@15.0.3/+esm";
-
-    const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    const easeOut = [0.16, 1, 0.3, 1];
-
-    if (!reduceMotion) {
-      inView(
-        ".exp-item, .cred-card, .project-card, .about-facts > div, .contact-link",
-        (element) => {
-          animate(element, { opacity: [0, 1], y: [10, 0] }, { duration: 0.45, ease: easeOut });
-        },
-        { margin: "0px" }
-      );
-
-    }
-  </script>
-  <script src="https://chat-bot-widget-two.vercel.app/widget.js" data-site="nimo" data-accent="var(--accent)" data-label="Ask about my work" data-title="Ask about my work" async></script>
-
+  </section>
+</main>
+<script src="https://chat-bot-widget-two.vercel.app/widget.js" data-site="nimo" data-accent="var(--accent)" data-label="Ask about my work" data-title="Ask about my work" async></script>
 </body>
 </html>

@@ -9,7 +9,20 @@ from playwright.sync_api import sync_playwright
 
 ROOT = Path(__file__).resolve().parent.parent
 WIDGET_URL = "https://chat-bot-widget-two.vercel.app/widget.js"
-MOTION_URL = "https://cdn.jsdelivr.net/npm/motion@15.0.3/+esm"
+# Same hooks as the real widget: a [data-widgetai] host with an open shadow root.
+WIDGET_STUB = """
+const host = document.createElement('div');
+host.dataset.widgetai = '';
+host.attachShadow({ mode: 'open' }).innerHTML =
+  '<button class="launcher" aria-expanded="false">Chat</button><form class="form"><input class="input"></form><p class="asked"></p>';
+const root = host.shadowRoot, launcher = root.querySelector('.launcher');
+launcher.onclick = () => launcher.setAttribute('aria-expanded', launcher.getAttribute('aria-expanded') !== 'true');
+root.querySelector('.form').onsubmit = event => {
+  event.preventDefault();
+  root.querySelector('.asked').textContent = root.querySelector('.input').value;
+};
+document.body.append(host);
+"""
 
 
 class Handler(SimpleHTTPRequestHandler):
@@ -20,69 +33,55 @@ class Handler(SimpleHTTPRequestHandler):
         pass
 
 
+def need(ok, problem):
+    if not ok:
+        raise RuntimeError(problem)
+
+
+def check(browser, url, width):
+    page = browser.new_page(viewport={"width": width, "height": 812})
+    errors = []
+    page.on("pageerror", lambda error: errors.append(str(error)))
+    page.on("console", lambda message: errors.append(message.text) if message.type == "error" else None)
+    page.route(WIDGET_URL, lambda route: route.fulfill(status=200, content_type="application/javascript", body=WIDGET_STUB))
+
+    response = page.goto(url, wait_until="networkidle")
+    need(response and response.status == 200, "page did not return HTTP 200")
+    need(page.evaluate("document.documentElement.scrollWidth <= innerWidth"), f"page scrolls sideways at {width}px")
+
+    for number in range(1, 5):
+        page.locator(f"#t{number}").click()
+        shown = page.locator(".panel:visible").evaluate_all("panels => panels.map(panel => panel.id)")
+        need(shown == [f"p{number}"], f"question {number} shows {shown}")
+
+    need(page.locator(".menu").is_visible() == (width < 640), f"menu button is wrong at {width}px")
+    if width < 640:
+        page.locator(".menu").click()
+    page.locator('.nav a[href="#projects"]').click()
+    need(page.locator("#p1").is_visible(), "Projects link does not show the projects")
+
+    page.locator(".ask input").fill("Do you speak German?")
+    page.locator(".ask button").click()
+    need(page.locator(".asked").inner_text() == "Do you speak German?", "question does not reach the chat")
+    need(page.locator(".launcher").get_attribute("aria-expanded") == "true", "chat does not open")
+
+    links = page.locator("a").evaluate_all("links => links.map(link => link.getAttribute('href'))")
+    need("mailto:nimobenne@gmail.com" in links, "email link is missing")
+    need(any("subject=Resume" in link for link in links), "resume link is missing")
+    need(not errors, "browser console errors: " + "; ".join(errors))
+    page.close()
+
+
 def main():
     server = ThreadingHTTPServer(("127.0.0.1", 0), Handler)
     Thread(target=server.serve_forever, daemon=True).start()
-    base_url = f"http://127.0.0.1:{server.server_port}"
-
     try:
         with sync_playwright() as playwright:
             browser = playwright.chromium.launch(headless=True)
-            page = browser.new_page()
-            errors = []
-            page.on("pageerror", lambda error: errors.append(str(error)))
-            page.on(
-                "console",
-                lambda message: errors.append(message.text)
-                if message.type == "error"
-                else None,
-            )
-
-            page.route(
-                MOTION_URL,
-                lambda route: route.fulfill(
-                    status=200,
-                    content_type="application/javascript",
-                    body="export const animate=()=>{}; export const inView=()=>{}; export const scroll=()=>{}; export const stagger=()=>{};",
-                ),
-            )
-            page.route(
-                WIDGET_URL,
-                lambda route: route.fulfill(
-                    status=200,
-                    content_type="application/javascript",
-                    body="""
-                    const button = document.createElement('button');
-                    button.textContent = document.currentScript?.dataset.label || 'Ask about my work';
-                    button.id = 'check-chat-button';
-                    button.onclick = () => {
-                      const panel = document.createElement('div');
-                      panel.id = 'check-chat-panel';
-                      panel.textContent = 'Chat';
-                      document.body.append(panel);
-                    };
-                    document.body.append(button);
-                    """,
-                ),
-            )
-
-            response = page.goto(base_url + "/", wait_until="networkidle")
-            if response is None or response.status != 200:
-                raise RuntimeError("page did not return HTTP 200")
-            page.wait_for_selector("#check-chat-button")
-            page.locator("#check-chat-button").click()
-            page.wait_for_selector("#check-chat-panel")
-
-            links = page.locator('a[href^="mailto:"]').evaluate_all(
-                "links => links.map(link => link.getAttribute('href'))"
-            )
-            if not links or not any("subject=Resume" in link for link in links):
-                raise RuntimeError("mailto or resume link is missing")
-            if errors:
-                raise RuntimeError("browser console errors: " + "; ".join(errors))
-
-            print("PASS: page HTTP 200; widget.js HTTP 200 (local stub); chat opens; mailto/resume links found; browser console clean")
+            for width in (375, 1440):
+                check(browser, f"http://127.0.0.1:{server.server_port}/", width)
             browser.close()
+        print("PASS at 375px and 1440px: page loads, 4 questions switch, menu works, a typed question reaches the chat (local stub), email and resume links found, console clean")
     finally:
         server.shutdown()
         server.server_close()
