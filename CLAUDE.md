@@ -1,6 +1,6 @@
 # Nimo Benne Portfolio
 
-Static personal portfolio site hosted at https://nimobenne.github.io/ with project pages for a zoo site, chess game and PDF-to-audio tool. The homepage and assets live at the repository root; each project has its own folder. GitHub Pages deploys the site from this repository.
+Static personal portfolio site hosted at https://nimobenne.github.io/. The page and its assets live at the repository root. GitHub Pages deploys the site from this repository.
 
 ## Check and vital flows
 
