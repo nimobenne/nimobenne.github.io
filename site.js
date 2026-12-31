@@ -21,7 +21,7 @@ addEventListener('DOMContentLoaded', () => {
       tabs[next].focus();
     });
   });
-  pick(0, false);
+  if (tabs.length) pick(0, false);
   // The chat links to single answers (#projects, #sell, #jobs, #story), so open the one in the address.
   const openLinked = () => {
     const index = panels.findIndex(panel => `#${panel.id}` === location.hash);
@@ -38,12 +38,13 @@ addEventListener('DOMContentLoaded', () => {
   nav.addEventListener('click', event => {
     const link = event.target.closest('a');
     if (!link) return;
-    if (link.hash === '#projects') pick(0, false);
+    if (tabs.length && link.hash === '#projects') pick(0, false);
     toggle(false);
   });
 
   // Hands the question to the WidgetAI chat, which lives in its own shadow root.
   const form = document.querySelector('.ask'), status = document.querySelector('.ask-status');
+  if (!form) return; // Only the home page has the question box.
   form.addEventListener('submit', event => {
     event.preventDefault();
     const field = form.elements.question, text = field.value.trim();

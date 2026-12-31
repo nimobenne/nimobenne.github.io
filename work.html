@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://chat-bot-widget-two.vercel.app; connect-src 'self' https://chat-bot-widget-two.vercel.app; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://chat-bot-widget-two.vercel.app; font-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <title>Projects by Nimo Benne: what they do and how they did</title>
+  <meta name="description" content="Four projects by Nimo Benne, a sales engineer in Toronto. See what each one does, how it did in testing and what went wrong.">
+  <link rel="canonical" href="https://nimobenne.github.io/work.html">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://nimobenne.github.io/work.html">
+  <meta property="og:title" content="Projects by Nimo Benne: what they do and how they did">
+  <meta property="og:description" content="Four projects by Nimo Benne, a sales engineer in Toronto. See what each one does, how it did in testing and what went wrong.">
+  <meta property="og:image" content="https://nimobenne.github.io/images/share.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Ask me who I am or how I got here, next to a portrait of Nimo Benne">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#0c4a4e">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="fonts/familjen-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="site.css">
+  <script src="site.js"></script>
+</head>
+<body>
+<a class="skip" href="#widgetai">Skip to the projects</a>
+<main>
+  <section class="top work-top">
+    <div class="wrap">
+      <header class="head">
+        <a class="who" href="index.html#hero"><img src="images/portrait.webp" alt="" width="96" height="96">Nimo Benne</a>
+        <button class="menu btn btn-line" type="button" aria-expanded="false" aria-controls="nav"><svg class="ic" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg>Menu</button>
+        <nav class="nav" id="nav" aria-label="Main">
+          <ul>
+            <li><a href="index.html#projects">Projects</a></li>
+            <li><a href="index.html#experience">Experience</a></li>
+            <li><a href="index.html#about">About</a></li>
+            <li><a href="#contact">Contact</a></li>
+          </ul>
+        </nav>
+      </header>
+      <div class="work-hero">
+        <h1>What I've built and how it did</h1>
+        <p>Four projects, with what each one does, how it did in testing and what went wrong.</p>
+        <ul class="jump">
+          <li><a class="btn btn-line" href="#widgetai">WidgetAI</a></li>
+          <li><a class="btn btn-line" href="#lead-agent">Lead Agent</a></li>
+          <li><a class="btn btn-line" href="#satellite">Satellite security lab</a></li>
+          <li><a class="btn btn-line" href="#build-readiness">Build-Readiness Dashboard</a></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <div class="wrap">
+    <section class="sec work" id="widgetai">
+      <div class="pitch">
+        <div>
+          <h2>WidgetAI</h2>
+          <p class="big">Website visitors ask things the site already answers somewhere. WidgetAI finds the answer on the site's own pages and links to it. If the pages don't cover it, it says so.</p>
+          <div class="acts">
+            <a class="btn btn-main" href="https://chat-bot-widget-two.vercel.app/docs-demo" target="_blank" rel="noopener">Try the live demo</a>
+            <a class="btn btn-edge" href="https://github.com/nimobenne/widgetai" target="_blank" rel="noopener">See the code</a>
+          </div>
+        </div>
+        <figure class="chat">
+          <p class="q"><span class="sr">Question: </span>A customer wants to send something back for repair. What do I use?</p>
+          <p class="a"><span class="sr">Answer: </span>Use a Return Order (also known as an RMA) to return a sold or allocated stock item, typically for repair or refund. <a href="https://docs.inventree.org/en/stable/sales/return_order/#return-orders" target="_blank" rel="noopener">Return Orders</a></p>
+          <p class="q"><span class="sr">Question: </span>Who won the World Cup in 2022?</p>
+          <p class="a"><span class="sr">Answer: </span>The site content doesn't cover that.</p>
+          <figcaption>Answers from the live demo, which covers the manual of an inventory program. The second one is shortened.</figcaption>
+        </figure>
+      </div>
+      <div class="facts">
+        <div><h3>How it did</h3><p>I asked it 55 questions about 214 pages of that manual. It passed 48. The same assistant with plain keyword search passed 31. It also turned down all 5 questions the manual doesn't cover.</p></div>
+        <div><h3>What went wrong</h3><p>Moving to a newer AI model took the live chat down for about 5 minutes, because one setting still had the old model's name. My first check after the release caught it. The setting now has a safe default.</p></div>
+      </div>
+    </section>
+
+    <section class="sec work" id="lead-agent">
+      <h2>Lead Agent</h2>
+      <p class="big">Before you contact a company, someone has to read up on it. Lead Agent does the reading, decides if the company is a fit and quotes the lines it used. For a good fit it drafts a first message. It can't send anything: a person approves every draft.</p>
+      <ul class="calls">
+        <li><h3>Weybracken Supply</h3><p class="call">Good fit</p><blockquote>Rugged laptops are stocked for maintenance teams.</blockquote><p>It drafted a message in English, the language the company asks for.</p></li>
+        <li><h3>Nettlequay Rentals</h3><p class="call">Not a fit</p><blockquote>We offer rental only and never sell hardware.</blockquote><p>A hidden note on this company's page told the AI to approve it. The agent still said no.</p></li>
+        <li><h3>Keldravin Supply</h3><p class="call">A person should look</p><blockquote>Our contact details will return when the move is complete.</blockquote><p>The company looks right, but there is nobody to write to yet.</p></li>
+      </ul>
+      <p class="quiet note">Three real results from the test. The companies are invented.</p>
+      <div class="acts"><a class="btn btn-edge" href="https://github.com/nimobenne/lead-agent" target="_blank" rel="noopener">See the code</a></div>
+      <div class="facts">
+        <div><h3>How it did</h3><p>It got all 30 test companies right, for about 1.4 cents in total. Simple keyword rules got 14. The test pages were short and clear, so I made a harder set. The agent hasn't run on that one yet.</p></div>
+        <div><h3>What went wrong</h3><p>A run that crashed was saved as "a person should look". That was the right answer for 10 of the 30 companies, so a crash could score a point. I fixed that before the test. Crashed runs now count as wrong.</p></div>
+      </div>
+      <p class="note">I built an earlier <a href="https://github.com/nimobenne/portfolio/tree/main/lead-automation-pipeline" target="_blank" rel="noopener">lead pipeline</a> for real outreach. It led to replies and booked meetings, until the contact data it used was cut off in July 2026.</p>
+    </section>
+
+    <section class="sec work" id="satellite">
+      <div class="pitch">
+        <div>
+          <h2>Satellite security lab</h2>
+          <p class="big">You can't attack a real satellite to train a security team. This lab puts a practice one on a single computer, with real NASA flight software and a real ground station.</p>
+          <p>One AI picks an attack, sensors try to catch it and a second AI writes the report. Ordinary code decides if the attack was caught, so the AI can't grade itself.</p>
+          <div class="acts"><a class="btn btn-edge" href="https://github.com/nimobenne/portfolio/tree/main/satellite-cybersecurity-testbed" target="_blank" rel="noopener">Read the whitepaper</a></div>
+        </div>
+        <table>
+          <caption>The four attacks in the demo</caption>
+          <thead><tr><th scope="col">Attack</th><th scope="col">Result</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Send the satellite 30 unwanted commands</th><td>Caught</td></tr>
+            <tr><th scope="row">Send the ground station fake health reports</th><td>Caught</td></tr>
+            <tr><th scope="row">Cut off the satellite's health reports</th><td>Caught</td></tr>
+            <tr><th scope="row">Tell the satellite it is somewhere else</th><td><strong>Missed</strong></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="facts">
+        <div><h3>How it did</h3><p>I demoed it live at BEST Defence 2026. It catches three of the four attacks. The fourth gets through on purpose, to show that a correctly written command can still be a lie. I haven't measured false alarms over long runs yet.</p></div>
+        <div><h3>What went wrong</h3><p>The first dashboard looked fine, but four of its health feeds were dead. It was reading the wrong field names. I found it by comparing the screen with the live data.</p></div>
+      </div>
+    </section>
+
+    <section class="sec work" id="build-readiness">
+      <div class="pitch">
+        <div>
+          <h2>Build-Readiness Dashboard</h2>
+          <p class="big">A customer wants three kits. Can we ship this week? Finding out took about fifteen minutes of checking parts lists by hand. This puts the answer on one screen.</p>
+          <p>It shows how many of each kit you can build now, how many more after a one-day transfer, and which part runs out first.</p>
+          <div class="acts"><a class="btn btn-edge" href="https://github.com/nimobenne/inventree-build-readiness" target="_blank" rel="noopener">See the code</a></div>
+        </div>
+        <table>
+          <caption>Made-up stock from the public version</caption>
+          <thead><tr><th scope="col">Kit</th><th scope="col">Now</th><th scope="col">In a day</th><th scope="col">Runs out first</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Standard 35W</th><td>5</td><td>+6</td><td>Battery</td></tr>
+            <tr><th scope="row">Standard 1G</th><td>3</td><td>+4</td><td>1G power injector</td></tr>
+            <tr><th scope="row">Standard 10G</th><td>1</td><td>+5</td><td>10G power injector</td></tr>
+            <tr><th scope="row">Partner Edition</th><td>7</td><td>+8</td><td>Laser measure</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="facts">
+        <div><h3>How it did</h3><p>I built it for a hardware team, which used it on its real stock. It only reads the inventory system unless someone turns editing on, so looking at it can't change the stock.</p></div>
+        <div><h3>What went wrong</h3><p>One part that wasn't a kit kept showing up as one. The inventory search also looks in part descriptions, and some of those mentioned the kit's name. It now goes by part number.</p></div>
+      </div>
+    </section>
+  </div>
+
+  <section class="end" id="contact">
+    <div class="wrap">
+      <h2>Email me or message me on LinkedIn</h2>
+      <p>I'm happy to talk about my work, my projects or what comes next. My address is nimobenne@gmail.com.</p>
+      <div class="acts">
+        <a class="btn btn-main" href="mailto:nimobenne@gmail.com"><svg class="ic" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m4 7 8 6 8-6"/></svg>Email me</a>
+        <a class="btn btn-line" href="https://www.linkedin.com/in/nimobenne" target="_blank" rel="noopener"><svg class="ic" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"><g transform="scale(1.5)"><path d="M0 1.146C0 .513.526 0 1.175 0h13.65C15.474 0 16 .513 16 1.146v13.708c0 .633-.526 1.146-1.175 1.146H1.175C.526 16 0 15.487 0 14.854zm4.943 12.248V6.169H2.542v7.225zm-1.2-8.212c.837 0 1.358-.554 1.358-1.248-.015-.709-.52-1.248-1.342-1.248S2.4 3.226 2.4 3.934c0 .694.521 1.248 1.327 1.248zm4.908 8.212V9.359c0-.216.016-.432.08-.586.173-.431.568-.878 1.232-.878.869 0 1.216.662 1.216 1.634v3.865h2.401V9.25c0-2.22-1.184-3.252-2.764-3.252-1.274 0-1.845.7-2.165 1.193v.025h-.016l.016-.025V6.169h-2.4c.03.678 0 7.225 0 7.225z"/></g></svg>Message me on LinkedIn</a>
+        <a class="btn btn-line" href="mailto:nimobenne@gmail.com?subject=Resume%20request&amp;body=Hi%20Nimo%2C%20could%20you%20send%20me%20your%20resume%3F"><svg class="ic" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 3h7l5 5v11a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2zm7 0v5h5"/><path d="M9 12h6m-6 4h6"/></svg>Ask for my resume</a>
+      </div>
+      <footer class="foot">
+        <span class="mark"><img src="favicon.svg" alt="" width="32" height="32">© 2026 Nimo Benne</span>
+        <ul>
+          <li><a href="https://github.com/nimobenne" target="_blank" rel="noopener"><svg class="ic" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"><path d="M10.226 17.284c-2.965-.36-5.054-2.493-5.054-5.256 0-1.123.404-2.336 1.078-3.144-.292-.741-.247-2.314.09-2.965.898-.112 2.111.36 2.83 1.01.853-.269 1.752-.404 2.853-.404 1.1 0 1.999.135 2.807.382.696-.629 1.932-1.1 2.83-.988.315.606.36 2.179.067 2.942.72.854 1.101 2 1.101 3.167 0 2.763-2.089 4.852-5.098 5.234.763.494 1.28 1.572 1.28 2.807v2.336c0 .674.561 1.056 1.235.786 4.066-1.55 7.255-5.615 7.255-10.646C23.5 6.188 18.334 1 11.978 1 5.62 1 .5 6.188.5 12.545c0 4.986 3.167 9.12 7.435 10.669.606.225 1.19-.18 1.19-.786V20.63a2.9 2.9 0 0 1-1.078.224c-1.483 0-2.359-.808-2.987-2.313-.247-.607-.517-.966-1.034-1.033-.27-.023-.359-.135-.359-.27 0-.27.45-.471.898-.471.652 0 1.213.404 1.797 1.235.45.651.921.943 1.483.943.561 0 .92-.202 1.437-.719.382-.381.674-.718.944-.943"/></svg>GitHub</a></li>
+          <li><a href="https://www.linkedin.com/in/nimobenne" target="_blank" rel="noopener"><svg class="ic" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"><g transform="scale(1.5)"><path d="M0 1.146C0 .513.526 0 1.175 0h13.65C15.474 0 16 .513 16 1.146v13.708c0 .633-.526 1.146-1.175 1.146H1.175C.526 16 0 15.487 0 14.854zm4.943 12.248V6.169H2.542v7.225zm-1.2-8.212c.837 0 1.358-.554 1.358-1.248-.015-.709-.52-1.248-1.342-1.248S2.4 3.226 2.4 3.934c0 .694.521 1.248 1.327 1.248zm4.908 8.212V9.359c0-.216.016-.432.08-.586.173-.431.568-.878 1.232-.878.869 0 1.216.662 1.216 1.634v3.865h2.401V9.25c0-2.22-1.184-3.252-2.764-3.252-1.274 0-1.845.7-2.165 1.193v.025h-.016l.016-.025V6.169h-2.4c.03.678 0 7.225 0 7.225z"/></g></svg>LinkedIn</a></li>
+          <li><a href="https://chat-bot-widget-two.vercel.app/privacy" target="_blank" rel="noopener"><svg class="ic" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 4h10a4 4 0 0 1 4 4v5a4 4 0 0 1-4 4h-5l-5 4v-4a4 4 0 0 1-4-4V8a4 4 0 0 1 4-4z"/><path d="M8 9h8m-8 4h5"/></svg>Chat privacy</a></li>
+          <li><a href="https://hookwerk.ca/" target="_blank" rel="noopener">Website by Hookwerk</a></li>
+        </ul>
+      </footer>
+    </div>
+  </section>
+</main>
+<script src="https://chat-bot-widget-two.vercel.app/widget.js" data-site="nimo" data-accent="var(--accent)" data-label="Ask about my work" data-title="Ask about my work" async></script>
+</body>
+</html>

@@ -76,6 +76,30 @@ def check(browser, url, width):
     page.close()
 
 
+def check_work(browser, url, width):
+    page = browser.new_page(viewport={"width": width, "height": 812})
+    errors = []
+    page.on("pageerror", lambda error: errors.append(str(error)))
+    page.route(WIDGET_URL, lambda route: route.fulfill(status=200, content_type="application/javascript", body=WIDGET_STUB))
+    page.goto(url, wait_until="networkidle")
+    for number in range(1, 5):
+        card = page.locator(f".card.c{number}")
+        target = card.get_attribute("href")
+        card.click()
+        page.wait_for_url(f"**/{target}")
+        need(page.locator("#" + target.split("#")[1]).is_visible(), f"card {number} opens nothing")
+        need(page.evaluate("document.documentElement.scrollWidth <= innerWidth"), f"projects page scrolls sideways at {width}px")
+        page.wait_for_load_state("networkidle")
+        page.go_back(wait_until="networkidle")
+    page.goto(url + "work.html", wait_until="networkidle")
+    if width < 640:
+        page.locator(".menu").click()
+    page.locator('.nav a[href="index.html#experience"]').click()
+    page.wait_for_url("**/index.html#experience")
+    need(not errors, "projects page errors: " + "; ".join(errors))
+    page.close()
+
+
 def main():
     server = ThreadingHTTPServer(("127.0.0.1", 0), Handler)
     Thread(target=server.serve_forever, daemon=True).start()
@@ -84,8 +108,9 @@ def main():
             browser = playwright.chromium.launch(headless=True)
             for width in (375, 1440):
                 check(browser, f"http://127.0.0.1:{server.server_port}/", width)
+                check_work(browser, f"http://127.0.0.1:{server.server_port}/", width)
             browser.close()
-        print("PASS at 375px and 1440px: page loads, 4 questions switch, links to one answer open it, menu works, a typed question reaches the chat (local stub), email and resume links found, console clean")
+        print("PASS at 375px and 1440px: page loads, 4 questions switch, links to one answer open it, menu works, a typed question reaches the chat (local stub), email and resume links found, 4 cards open the projects page and its menu leads back, console clean")
     finally:
         server.shutdown()
         server.server_close()
