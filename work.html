@@ -6,12 +6,12 @@
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://chat-bot-widget-two.vercel.app; connect-src 'self' https://chat-bot-widget-two.vercel.app; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://chat-bot-widget-two.vercel.app; font-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
   <meta name="referrer" content="strict-origin-when-cross-origin">
   <title>Projects by Nimo Benne: what they do and how they did</title>
-  <meta name="description" content="Four projects by Nimo Benne, a sales engineer in Toronto. See what each one does, how it did in testing and what went wrong.">
+  <meta name="description" content="Five projects by Nimo Benne, a sales engineer in Toronto. See what each one does, how it did in testing and what went wrong.">
   <link rel="canonical" href="https://nimobenne.github.io/work.html">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://nimobenne.github.io/work.html">
   <meta property="og:title" content="Projects by Nimo Benne: what they do and how they did">
-  <meta property="og:description" content="Four projects by Nimo Benne, a sales engineer in Toronto. See what each one does, how it did in testing and what went wrong.">
+  <meta property="og:description" content="Five projects by Nimo Benne, a sales engineer in Toronto. See what each one does, how it did in testing and what went wrong.">
   <meta property="og:image" content="https://nimobenne.github.io/images/share.jpg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
@@ -42,11 +42,12 @@
       </header>
       <div class="work-hero">
         <h1>What I've built and how it did</h1>
-        <p>Four projects, with what each one does, how it did in testing and what went wrong.</p>
+        <p>Five projects, with what each one does, how it did in testing and what went wrong.</p>
         <ul class="jump">
           <li><a class="btn btn-line" href="#widgetai">WidgetAI</a></li>
           <li><a class="btn btn-line" href="#lead-agent">Lead Agent</a></li>
           <li><a class="btn btn-line" href="#satellite">Satellite security lab</a></li>
+          <li><a class="btn btn-line" href="#logistics">Logistics planner</a></li>
           <li><a class="btn btn-line" href="#build-readiness">Build-Readiness Dashboard</a></li>
         </ul>
       </div>
@@ -107,16 +108,41 @@
           <caption>The four attacks in the demo</caption>
           <thead><tr><th scope="col">Attack</th><th scope="col">Result</th></tr></thead>
           <tbody>
-            <tr><th scope="row">Send the satellite 30 unwanted commands</th><td>Caught</td></tr>
-            <tr><th scope="row">Send the ground station fake health reports</th><td>Caught</td></tr>
-            <tr><th scope="row">Cut off the satellite's health reports</th><td>Caught</td></tr>
+            <tr><th scope="row">Send the satellite 30 unwanted commands</th><td>Caught by the sensor</td></tr>
+            <tr><th scope="row">Send the ground station fake health reports</th><td>Caught by a second record</td></tr>
+            <tr><th scope="row">Cut off the satellite's health reports</th><td>Caught by a timer</td></tr>
             <tr><th scope="row">Tell the satellite it is somewhere else</th><td><strong>Missed</strong></td></tr>
           </tbody>
         </table>
       </div>
       <div class="facts">
-        <div><h3>How it did</h3><p>I demoed it live at BEST Defence 2026. It catches three of the four attacks. The fourth gets through on purpose, to show that a correctly written command can still be a lie. I haven't measured false alarms over long runs yet.</p></div>
+        <div><h3>How it did</h3><p>I demoed it live at BEST Defence 2026. It catches three of the four attacks. The fourth gets through until you add a rule for it, to show that a correctly written command can still be a lie. I haven't measured false alarms over long runs yet.</p></div>
         <div><h3>What went wrong</h3><p>The first dashboard looked fine, but four of its health feeds were dead. It was reading the wrong field names. I found it by comparing the screen with the live data.</p></div>
+      </div>
+    </section>
+
+    <section class="sec work" id="logistics">
+      <div class="pitch">
+        <div>
+          <h2>Logistics planner</h2>
+          <p class="big">An airport closes in the middle of a relief operation. What still gets through? Type the question, and it works out a new plan for every flight, truck and boat in about 30 seconds.</p>
+          <p>It runs on one portable box with no cloud AI. The AI never makes the plan. A planner does that, and the AI explains it. Every number in the answer is checked against the plan first.</p>
+          <div class="acts"><a class="btn btn-edge" href="https://github.com/nimobenne/portfolio/tree/main/logistics-planner" target="_blank" rel="noopener">Read the whitepaper</a></div>
+        </div>
+        <table>
+          <caption>A made-up earthquake in California, then Palm Springs airport closes for a day</caption>
+          <thead><tr><td></td><th scope="col">First plan</th><th scope="col">New plan</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Flights</th><td>53</td><td>61</td></tr>
+            <tr><th scope="row">Deliveries on time</th><td>26&nbsp;of&nbsp;26</td><td>23&nbsp;of&nbsp;26</td></tr>
+            <tr><th scope="row">Cargo that arrives late</th><td>None</td><td>105 tonnes</td></tr>
+            <tr><th scope="row">Cargo that never arrives</th><td>None</td><td>None</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="facts">
+        <div><h3>How it did</h3><p>All 672 tonnes still arrive. Of the 105 late tonnes, no plan could have saved 85, and it tells you that. I also ran the first plan 200 times with random delays and breakdowns. On average, 95% of the cargo was on time. It doesn't plan for traffic or driver rest yet.</p></div>
+        <div><h3>What went wrong</h3><p>If you closed an airport for a few hours, one AI model worked it out as a closed road. Giving the AI more instructions made other answers worse. Now ordinary code reads the times instead of the AI.</p></div>
       </div>
     </section>
 

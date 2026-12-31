@@ -149,7 +149,7 @@ table { width: 100%; border-collapse: collapse; }
 caption { padding-bottom: 12px; text-align: left; color: var(--ink-2); }
 th, td { padding: 14px 16px 14px 0; border-top: 1px solid var(--line); text-align: left; vertical-align: baseline; }
 tr > :last-child { padding-right: 0; }
-thead th { border-top: 0; padding-block: 0 10px; font-size: .94rem; font-weight: 400; color: var(--ink-2); }
+thead th, thead td { border-top: 0; padding-block: 0 10px; font-size: .94rem; font-weight: 400; color: var(--ink-2); }
 tbody th { font-weight: 500; }
 
 @media (max-width: 1420px) {

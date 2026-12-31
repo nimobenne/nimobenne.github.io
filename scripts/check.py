@@ -82,7 +82,7 @@ def check_work(browser, url, width):
     page.on("pageerror", lambda error: errors.append(str(error)))
     page.route(WIDGET_URL, lambda route: route.fulfill(status=200, content_type="application/javascript", body=WIDGET_STUB))
     page.goto(url, wait_until="networkidle")
-    for number in range(1, 5):
+    for number in range(1, 6):
         card = page.locator(f".card.c{number}")
         target = card.get_attribute("href")
         card.click()
@@ -110,7 +110,7 @@ def main():
                 check(browser, f"http://127.0.0.1:{server.server_port}/", width)
                 check_work(browser, f"http://127.0.0.1:{server.server_port}/", width)
             browser.close()
-        print("PASS at 375px and 1440px: page loads, 4 questions switch, links to one answer open it, menu works, a typed question reaches the chat (local stub), email and resume links found, 4 cards open the projects page and its menu leads back, console clean")
+        print("PASS at 375px and 1440px: page loads, 4 questions switch, links to one answer open it, menu works, a typed question reaches the chat (local stub), email and resume links found, 5 cards open the projects page and its menu leads back, console clean")
     finally:
         server.shutdown()
         server.server_close()
